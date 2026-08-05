@@ -4,7 +4,28 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Cartão Companheiro — o cartão que fala ao abrir</title>
-<meta name="description" content="Assista, sinta a emoção e presenteie: o cartão que abre e já toca a voz de Lula. Nas edições Companheiro e Companheira." />
+<meta name="description" content="O cartão de aniversário que se ergue ao abrir e toca uma mensagem em áudio. Produto físico, frete grátis para todo o Brasil." />
+
+<!-- ═══ VERIFICAÇÃO DE DOMÍNIO META (opcional — o TXT no DNS já resolve) ═══
+<meta name="facebook-domain-verification" content="SEU_CODIGO_AQUI" />
+-->
+
+<!-- ═══ META PIXEL — Cartão Companheiro (ID 1761006365086307) ═══ -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1761006365086307');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1761006365086307&ev=PageView&noscript=1" alt="" /></noscript>
+<!-- ═══ FIM META PIXEL ═══ -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,6 +176,7 @@ a{ color:inherit; text-decoration:none; }
   position:relative; z-index:1;
 }
 .btn-dourado:hover{ transform: translateY(-2px); box-shadow: 0 16px 34px rgba(212,175,55,0.32); }
+.btn-dourado:focus-visible{ outline: 2px solid var(--creme); outline-offset: 3px; }
 
 .hero-selos{
   display:flex; justify-content:center; gap:22px; margin-top:26px; flex-wrap:wrap;
@@ -218,6 +240,7 @@ a{ color:inherit; text-decoration:none; }
   cursor:pointer; z-index:3; transition: background .18s ease;
 }
 .foto-seta:hover{ background: rgba(0,0,0,0.42); }
+.foto-seta:focus-visible{ outline: 2px solid var(--dourado-suave); outline-offset: 2px; }
 .foto-seta.prev{ left:12px; }
 .foto-seta.next{ right:12px; }
 
@@ -324,6 +347,7 @@ details.pergunta summary{
   font-family:'Fraunces',serif; font-weight:500; font-size:15.5px; color: var(--creme);
 }
 details.pergunta summary::-webkit-details-marker{ display:none; }
+details.pergunta summary:focus-visible{ outline: 2px solid var(--dourado-suave); outline-offset: 4px; border-radius:6px; }
 .icone-toggle{
   width:22px; height:22px; border-radius:50%; border: 1px solid var(--dourado);
   display:flex; align-items:center; justify-content:center; flex-shrink:0;
@@ -348,6 +372,10 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
   font-size:12.5px; color: var(--texto-suave);
 }
 .rodape strong{ color: var(--dourado-suave); font-family:'Fraunces',serif; font-weight:500; }
+.rodape-links{ margin-top:8px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+.rodape-links a{ color: var(--texto-suave); text-decoration:underline; text-underline-offset:3px; }
+.rodape-links a:hover{ color: var(--dourado-suave); }
+.rodape-cnpj{ margin-top:8px; opacity:0.7; font-size:11.5px; }
 
 /* ─── RESPONSIVO ─── */
 @media (max-width:900px){
@@ -358,6 +386,10 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
   .hero{ padding:48px 0 56px; }
   .beneficios, .funciona, .faq, .cta-final, .oferta{ padding:56px 0; }
   .card-oferta{ padding:30px 24px; }
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ transition-duration:0.01ms !important; animation-duration:0.01ms !important; }
 }
 </style>
 </head>
@@ -381,14 +413,14 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
         <p>Espaço reservado para o vídeo do Cartão Companheiro</p>
       </div>
     </div>
-    <p class="legenda-video">Áudio ativa sozinho ao abrir</p>
+    <p class="legenda-video">O áudio começa sozinho ao abrir</p>
 
     <h1>O presente de <em>aniversário</em> que vai emocionar de verdade</h1>
-    <p class="hero-sub">Ao abrir, uma dobradura se ergue sozinha e a voz de Lula começa a tocar na hora uma surpresa e tanto pra quem faz aniversário.</p>
+    <p class="hero-sub">Ao abrir, uma dobradura se ergue sozinha e a mensagem em áudio começa a tocar na hora — uma surpresa e tanto pra quem faz aniversário.</p>
 
     <div class="hero-preco">R$ 89,90 <span>à vista, no pix ou cartão</span></div>
 
-    <a href="#oferta" class="btn-dourado" id="ctaHero">
+    <a href="#oferta" class="btn-dourado" id="ctaHero" data-cta="hero">
       Quero o meu Cartão Companheiro
       <span>→</span>
     </a>
@@ -465,8 +497,8 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
       </div>
       <div class="beneficio-card">
         <div class="beneficio-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 18v3m0-3a6 6 0 006-6V9a6 6 0 10-12 0v3a6 6 0 006 6zM8 21h8"/></svg></div>
-        <h3>Voz de Lula, automática</h3>
-        <p>O áudio começa sozinho assim que o cartão é aberto sem celular, sem aplicativo.</p>
+        <h3>Áudio que toca sozinho</h3>
+        <p>A mensagem começa assim que o cartão é aberto — sem celular, sem aplicativo, sem apertar nada.</p>
       </div>
       <div class="beneficio-card">
         <div class="beneficio-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg></div>
@@ -479,7 +511,7 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
 
 <!-- ═════ CTA INTERMEDIÁRIO ═════ -->
 <div class="cta-meio">
-  <a href="#oferta" class="btn-dourado">Garantir o meu Cartão Companheiro →</a>
+  <a href="#oferta" class="btn-dourado" data-cta="meio">Garantir o meu Cartão Companheiro →</a>
 </div>
 
 <!-- ═════ COMO FUNCIONA ═════ -->
@@ -504,7 +536,7 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
       <div class="passo">
         <div class="passo-num">3</div>
         <h3>Entregue e surpreenda</h3>
-        <p>Ao abrir, a dobradura se ergue e a voz de Lula começa a tocar.</p>
+        <p>Ao abrir, a dobradura se ergue e a mensagem começa a tocar.</p>
       </div>
     </div>
   </div>
@@ -535,7 +567,6 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
         <div>Pagamento 100% seguro</div>
       </div>
 
-      <!-- LINK DE PAGAMENTO: substituir "#" pelo link real do checkout -->
       <a href="https://c-companheiro.pay.yampi.com.br/r/QOSXY19PMU" class="btn-dourado btn-oferta" id="botaoOferta">Garantir meu Cartão Companheiro</a>
 
       <p class="garantia-oferta">Compra protegida · entrega em todo o Brasil</p>
@@ -553,12 +584,12 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
 
     <details class="pergunta destaque">
       <summary>O conteúdo foi feito com inteligência artificial?<span class="icone-toggle">+</span></summary>
-      <p>Sim. O texto falado foi elaborado com apoio de IA, e a voz ouvida ao abrir o cartão é uma voz sintética gerada por IA não uma gravação humana. O produto físico mantém a qualidade e o efeito sonoro demonstrados, podendo haver pequenas variações em relação às imagens.</p>
+      <p>Sim, e a gente faz questão de deixar claro. O texto falado foi elaborado com apoio de IA e narrado por uma voz sintética original, criada para o produto — não é a gravação nem a imitação da voz de nenhuma pessoa real. O produto físico mantém a qualidade e o efeito sonoro demonstrados, podendo haver pequenas variações em relação às imagens.</p>
     </details>
 
-<details class="pergunta">
+    <details class="pergunta">
       <summary>Como o áudio começa a tocar?<span class="icone-toggle">+</span></summary>
-      <p>O cartão tem um sistema de áudio embutido com bateria recarregável. Ao abrir, a voz de Lula começa sozinha, sem precisar apertar nada.</p>
+      <p>O cartão tem um sistema de áudio embutido com bateria recarregável. Ao abrir, a mensagem começa sozinha, sem precisar apertar nada.</p>
     </details>
 
     <details class="pergunta">
@@ -567,8 +598,8 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
     </details>
 
     <details class="pergunta">
-      <summary>Posso incluir uma mensagem de áudio personalizada?<span class="icone-toggle">+</span></summary>
-      <p>Pode sim. Além do áudio principal, dá pra incluir um recado extra no final, com a voz de quem você quiser essa opção fica disponível no checkout por um valor adicional.</p>
+      <summary>Posso incluir um recado com a minha própria voz?<span class="icone-toggle">+</span></summary>
+      <p>Pode sim. No checkout você escolhe a opção de recado personalizado, grava o áudio pelo celular e a gente inclui no cartão logo após a mensagem principal. Disponível por um valor adicional.</p>
     </details>
 
     <details class="pergunta">
@@ -583,7 +614,7 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
   <div class="container">
     <h2>Dê um presente que vai ficar na memória</h2>
     <p>Um cartão que junta emoção, surpresa e identidade companheira em um só presente.</p>
-    <a href="#oferta" class="btn-dourado">Garantir meu Cartão Companheiro →</a>
+    <a href="#oferta" class="btn-dourado" data-cta="final">Garantir meu Cartão Companheiro →</a>
   </div>
 </section>
 
@@ -591,10 +622,18 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
 <footer class="rodape">
   <div class="container">
     <p><strong>Cartão Companheiro</strong> · Todos os direitos reservados</p>
+    <div class="rodape-links">
+      <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+      <a href="/termos.html">Termos de Compra</a>
+      <a href="/trocas-e-devolucoes.html">Trocas e Devoluções</a>
+      <a href="/contato.html">Contato</a>
+    </div>
+    <p class="rodape-cnpj">CNPJ 00.000.000/0001-00 · contato@cartaocompanheiro.com</p>
   </div>
 </footer>
 
 <script>
+/* ═════ CARROSSEL DE FOTOS ═════ */
 (function(){
   const carousel = document.getElementById('fotoCarousel');
   if(!carousel) return;
@@ -655,6 +694,75 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
   track.addEventListener('touchend', fimArraste);
 
   window.addEventListener('resize', ()=> irPara(atual));
+})();
+
+
+/* ═════ META PIXEL — EVENTOS DA LANDING ═════
+   O funil de compra (AddToCart, InitiateCheckout, Purchase) é disparado
+   pela Yampi via Pixel + API de Conversões. Aqui só o topo do funil,
+   para não duplicar eventos padrão.
+*/
+(function(){
+  if (typeof fbq !== 'function') return;
+
+  const PRODUTO = {
+    content_name: 'Cartão Companheiro',
+    content_type: 'product',
+    content_ids: ['cartao-companheiro'],
+    currency: 'BRL',
+    value: 89.90
+  };
+
+  /* 1. ViewContent — visualizou a página do produto */
+  fbq('track', 'ViewContent', PRODUTO);
+
+  /* 2. Repassa UTMs e fbclid da landing para o checkout da Yampi.
+        Sem isso a atribuição por criativo se perde na troca de domínio. */
+  const linksCheckout = document.querySelectorAll('a[href*="yampi"]');
+  const query = window.location.search;
+
+  if (query) {
+    linksCheckout.forEach(function(a){
+      a.href += (a.href.indexOf('?') > -1 ? '&' : '?') + query.substring(1);
+    });
+  }
+
+  /* 3. Clique que sai para o checkout — evento personalizado,
+        não conflita com o InitiateCheckout da Yampi */
+  linksCheckout.forEach(function(a){
+    a.addEventListener('click', function(){
+      fbq('trackCustom', 'CliqueCheckout', PRODUTO);
+    });
+  });
+
+  /* 4. Cliques nos CTAs âncora — mostra qual profundidade converte */
+  document.querySelectorAll('[data-cta]').forEach(function(a){
+    a.addEventListener('click', function(){
+      fbq('trackCustom', 'CliqueCTA', { posicao: a.dataset.cta });
+    });
+  });
+
+  /* 5. Primeira interação com o carrossel — sinal de engajamento real */
+  const carousel = document.getElementById('fotoCarousel');
+  if (carousel) {
+    let jaContou = false;
+    carousel.addEventListener('pointerdown', function(){
+      if (jaContou) return;
+      jaContou = true;
+      fbq('trackCustom', 'InteragiuCarrossel');
+    }, { passive: true });
+  }
+
+  /* 6. Scroll profundo (75%) — separa curioso de interessado */
+  let scroll75 = false;
+  window.addEventListener('scroll', function(){
+    if (scroll75) return;
+    const altura = document.documentElement.scrollHeight - window.innerHeight;
+    if (altura > 0 && (window.scrollY / altura) >= 0.75) {
+      scroll75 = true;
+      fbq('trackCustom', 'Scroll75');
+    }
+  }, { passive: true });
 })();
 </script>
 
