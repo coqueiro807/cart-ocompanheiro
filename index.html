@@ -214,6 +214,10 @@ a{ color:inherit; text-decoration:none; }
   background: linear-gradient(170deg, #3a0a0f 0%, #1c0507 100%);
   user-select:none;
 }
+.foto-slide img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  pointer-events:none; -webkit-user-drag:none;
+}
 .foto-placeholder{
   position:absolute; inset:0;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -447,24 +451,15 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
       <div class="foto-track" id="fotoTrack">
         <div class="foto-slide">
           <div class="foto-badge">Foto 1</div>
-          <div class="foto-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M21 16l-5.5-5-4 4L9 13l-6 6"/></svg>
-            <p>Foto do Cartão Companheiro fechado</p>
-          </div>
+          <img src="Gemini_Generated_Image_oeepxioeepxioeep.png" alt="Cartão Companheiro fechado" draggable="false">
         </div>
         <div class="foto-slide">
           <div class="foto-badge">Foto 2</div>
-          <div class="foto-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M21 16l-5.5-5-4 4L9 13l-6 6"/></svg>
-            <p>Dobradura erguida ao abrir</p>
-          </div>
+          <img src="Gemini_Generated_Image_map0wsmap0wsmap0.png" alt="Cartão Companheiro aberto, dobradura erguida" draggable="false">
         </div>
         <div class="foto-slide">
           <div class="foto-badge">Foto 3</div>
-          <div class="foto-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M21 16l-5.5-5-4 4L9 13l-6 6"/></svg>
-            <p>Detalhe do acabamento</p>
-          </div>
+          <img src="Gemini_Generated_Image_id1yidid1yidid1y.png" alt="Detalhe do acabamento do Cartão Companheiro" draggable="false">
         </div>
       </div>
 
