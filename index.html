@@ -135,6 +135,23 @@ a{ color:inherit; text-decoration:none; }
   font-size:12.5px; color: var(--texto-suave); margin: -14px 0 30px; position:relative; z-index:1;
 }
 
+.btn-som{
+  position:absolute; bottom:12px; right:12px; z-index:2;
+  width:38px; height:38px; border-radius:50%;
+  background: rgba(0,0,0,0.38); backdrop-filter: blur(4px);
+  border: 1px solid rgba(212,175,55,0.5);
+  color: var(--dourado-suave);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition: background .18s ease;
+}
+.btn-som:hover{ background: rgba(0,0,0,0.52); }
+.btn-som:focus-visible{ outline: 2px solid var(--dourado-suave); outline-offset: 2px; }
+.btn-som svg{ width:17px; height:17px; }
+.btn-som .icone-mudo{ display:block; }
+.btn-som .icone-som{ display:none; }
+.btn-som.ativo .icone-mudo{ display:none; }
+.btn-som.ativo .icone-som{ display:block; }
+
 .hero h1{
   font-weight:500; font-style:italic;
   font-size: clamp(28px, 4.4vw, 44px); line-height:1.18;
@@ -410,14 +427,21 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
 
     <!-- vídeo do produto: reto, sem inclinação, primeiro elemento visível -->
     <div class="video-frame" style="margin-top:6px;">
-      <div class="video-placeholder">
-        <div class="play-btn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <p>Espaço reservado para o vídeo do Cartão Companheiro</p>
-      </div>
+      <video
+        id="videoHero"
+        src="0805.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        style="width:100%; height:100%; object-fit:cover; display:block;">
+      </video>
+      <button type="button" class="btn-som" id="btnSom" aria-label="Ativar som do vídeo">
+        <svg class="icone-mudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg class="icone-som" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 6a9 9 0 010 12"/></svg>
+      </button>
     </div>
-    <p class="legenda-video">O áudio começa sozinho ao abrir</p>
+    <p class="legenda-video">Toque no ícone para ativar o som</p>
 
     <h1>O presente de <em>aniversário</em> que vai emocionar de verdade</h1>
     <p class="hero-sub">Ao abrir, uma dobradura se ergue sozinha e a mensagem em áudio começa a tocar na hora uma surpresa e tanto pra quem faz aniversário.</p>
@@ -621,6 +645,23 @@ details.pergunta p{ margin-top:14px; color: var(--texto-suave); font-size:14px; 
 </footer>
 
 <script>
+/* ═════ BOTÃO DE SOM DO VÍDEO HERO ═════ */
+(function(){
+  const video = document.getElementById('videoHero');
+  const btn = document.getElementById('btnSom');
+  if(!video || !btn) return;
+
+  btn.addEventListener('click', function(){
+    video.muted = !video.muted;
+    btn.classList.toggle('ativo', !video.muted);
+    btn.setAttribute('aria-label', video.muted ? 'Ativar som do vídeo' : 'Silenciar vídeo');
+    if(!video.muted){
+      video.play().catch(()=>{});
+      if (typeof fbq === 'function') fbq('trackCustom', 'AtivouSomVideo');
+    }
+  });
+})();
+
 /* ═════ CARROSSEL DE FOTOS ═════ */
 (function(){
   const carousel = document.getElementById('fotoCarousel');
